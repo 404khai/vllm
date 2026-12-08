@@ -5,8 +5,12 @@ import os
 import signal
 import socket
 import sys
+import threading
+from collections.abc import Generator, Iterator
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
+import requests
 
 from vllm.benchmarks.sweep.server import ServerProcess
 
@@ -73,3 +77,64 @@ with socket.create_connection(("127.0.0.1", int(sys.argv[1]))) as connection:
                 with contextlib.suppress(ProcessLookupError):
                     os.killpg(server._server_process.pid, signal.SIGKILL)
                 server._server_process.wait(timeout=10)
+
+
+class _HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200 if self.path == "/health" else 404)
+        self.end_headers()
+
+
+@pytest.fixture
+def health_server() -> Iterator[HTTPServer]:
+    """An unrelated server bound to a free port, not yet listening."""
+    server = HTTPServer(("127.0.0.1", 0), _HealthHandler, bind_and_activate=False)
+    server.server_bind()
+    yield server
+    server.server_close()
+
+
+@contextlib.contextmanager
+def _serving(server: HTTPServer) -> Generator[None]:
+    server.server_activate()
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield
+    finally:
+        server.shutdown()
+        thread.join(timeout=10)
+
+
+@pytest.fixture
+def crashing_server(health_server: HTTPServer) -> Iterator[ServerProcess]:
+    """A server process that exits immediately, configured for `health_server`."""
+    host, port = health_server.server_address[:2]
+    with requests.Session() as session:
+        session.trust_env = False
+        yield ServerProcess(
+            [sys.executable, "-c", "raise SystemExit(1)"]
+            + ["--host", str(host), "--port", str(port)],
+            [],
+            show_stdout=True,
+            session=session,
+        )
+
+
+def test_start_rejects_address_already_answering(
+    health_server: HTTPServer, crashing_server: ServerProcess
+):
+    """Benchmarks must not silently target a server they did not launch."""
+    with _serving(health_server), pytest.raises(RuntimeError, match="already answers"):
+        crashing_server.start()
+    assert crashing_server.stop() is False, "A server process was launched"
+
+
+def test_wait_until_ready_detects_crash_behind_other_listener(
+    health_server: HTTPServer, crashing_server: ServerProcess
+):
+    """A crashed server process must not pass readiness via another listener."""
+    with crashing_server:
+        assert crashing_server._server_process.wait(timeout=10) == 1
+        with _serving(health_server), pytest.raises(RuntimeError, match="code 1"):
+            crashing_server.wait_until_ready(timeout=10, request_timeout=1.0)
