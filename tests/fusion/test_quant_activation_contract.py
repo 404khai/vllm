@@ -2,6 +2,8 @@
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 """Contract tests for the QuantizedActivation linear-kernel integration."""
 
+from typing import Any
+
 import pytest
 import torch
 
@@ -114,10 +116,10 @@ def _all_kernel_classes() -> list[type]:
     return list(seen)
 
 
-def _probe(cls: type):
+def _probe(cls: type[Any]):
     """A bare kernel instance with a plausible config, so input_quant_key()
     can be queried without the hardware-gated constructor."""
-    obj = cls.__new__(cls)  # type: ignore[call-overload]
+    obj = cls.__new__(cls)
     if issubclass(cls, NvFp4LinearKernel):
         obj.config = NvFp4LinearLayerConfig()
     elif issubclass(cls, Int8ScaledMMLinearKernel):

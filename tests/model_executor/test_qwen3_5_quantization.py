@@ -64,7 +64,7 @@ def test_qwen3_5_mtp_lm_head_receives_quant_config():
         patch("vllm.model_executor.models.qwen3_5_mtp.ParallelLMHead") as MockLMHead,
         patch("vllm.model_executor.models.qwen3_5_mtp.LogitsProcessor"),
     ):
-        Qwen3_5MTP(vllm_config=mock_vllm_config)
+        Qwen3_5MTP(vllm_config=mock_vllm_config)  # ty: ignore[abstract-class-instantiation]
 
         MockLMHead.assert_called_once()
         call_kwargs = MockLMHead.call_args.kwargs

@@ -606,7 +606,9 @@ class Llama4Model(LlamaModel):
                 # Load the weight into the module parameter with corresponding
                 # shard id and exit the for loop and the else block.
                 param = params_dict[name]
-                weight_loader = getattr(param, "weight_loader", default_weight_loader)
+                weight_loader: Callable[..., None] = getattr(
+                    param, "weight_loader", default_weight_loader
+                )
 
                 if weight_loader == default_weight_loader:
                     weight_loader(param, loaded_weight)
@@ -649,7 +651,7 @@ class Llama4Model(LlamaModel):
                 ):
                     name = maybe_remap_moe_expert_param_name(name, params_dict)
                     param = params_dict[name]
-                    weight_loader = getattr(
+                    weight_loader: Callable[..., None] = getattr(
                         param, "weight_loader", default_weight_loader
                     )
 

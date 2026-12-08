@@ -2422,7 +2422,7 @@ def build_qwen4_mono_kernel(key: MonoBuild):
                     )
                     gu_bf16(base, sl, e, tile, kq)
 
-                for it, _c in range(fx.Int32(0), nloop, 1, init=[fx.Int32(0)]):
+                for it, _c in range(fx.Int32(0), nloop, 1, init=[fx.Int32(0)]):  # ty: ignore[no-matching-overload]
                     it = fx.Int32(it)
                     task = gw + it * NWV
                     if const_expr(MOE_FMT == "bf16"):
@@ -2521,7 +2521,7 @@ def build_qwen4_mono_kernel(key: MonoBuild):
                     IB = 4  # items per thread per poll round
                     nit = npr * NQP
                     nround = (nit + THREADS * IB - 1) // (THREADS * IB)
-                    for it, _c in range(fx.Int32(0), nround, 1, init=[fx.Int32(0)]):
+                    for it, _c in range(fx.Int32(0), nround, 1, init=[fx.Int32(0)]):  # ty: ignore[no-matching-overload]
                         it = fx.Int32(it)
                         items = []
                         for k_ in range_constexpr(IB):
@@ -2635,7 +2635,7 @@ def build_qwen4_mono_kernel(key: MonoBuild):
                     acc = wave_mma(dn_unit, NU, min(MX_PIECE_DN, NU))
                     put_part(acc, rg)
 
-                for ir, _c in range(fx.Int32(0), nrg, 1, init=[fx.Int32(0)]):
+                for ir, _c in range(fx.Int32(0), nrg, 1, init=[fx.Int32(0)]):  # ty: ignore[no-matching-overload]
                     ir = fx.Int32(ir)
                     rg = jw + ir * (cpg * WAVES)
                     if const_expr(SPLIT_SH):
@@ -2676,7 +2676,7 @@ def build_qwen4_mono_kernel(key: MonoBuild):
                         t = qc // 16
                         r = qc % 16
                         res = None
-                        for it, st in range(
+                        for it, st in range(  # ty: ignore[no-matching-overload]
                             fx.Int32(0), nround, 1, init=[fx.Float32(0.0)]
                         ):
                             it = fx.Int32(it)
@@ -3377,7 +3377,7 @@ def build_qwen4_mono_kernel(key: MonoBuild):
                     ]
                     gpu.barrier()
                     item_finish(r0, p00, blk0, kb0, live0)
-                    for it, _c in range(fx.Int32(1), nloop, 1, init=[fx.Int32(0)]):
+                    for it, _c in range(fx.Int32(1), nloop, 1, init=[fx.Int32(0)]):  # ty: ignore[no-matching-overload]
                         it = fx.Int32(it)
                         item = gw + it * (G * WAVES)
                         r, pos0, gfirst, cblk, bc, kb = item_setup(item)
@@ -3552,7 +3552,7 @@ def build_qwen4_mono_kernel(key: MonoBuild):
                 ntask = _uniform(lds_ld(xi, SL_PFX + NT))
                 ci = (G - 1) - bid
                 nloop = (ntask - ci + G - 1) // G
-                for it, _c in range(fx.Int32(0), nloop, 1, init=[fx.Int32(0)]):
+                for it, _c in range(fx.Int32(0), nloop, 1, init=[fx.Int32(0)]):  # ty: ignore[no-matching-overload]
                     it = fx.Int32(it)
                     i_task = ci + it * G
                     t = _uniform(find_bucket(SL_PFX, NT, i_task))
@@ -3926,7 +3926,7 @@ def build_qwen4_mono_kernel(key: MonoBuild):
                 """The 32 block chunks of every token (task (t, c) -> part slot t * ATT_TASKS + c)."""
                 NTASK = NT * LY.ATT_BLK_TASKS
                 nloop = (NTASK - bid + G - 1) // G
-                for it, _c in range(fx.Int32(0), nloop, 1, init=[fx.Int32(0)]):
+                for it, _c in range(fx.Int32(0), nloop, 1, init=[fx.Int32(0)]):  # ty: ignore[no-matching-overload]
                     it = fx.Int32(it)
                     task = bid + it * G
                     t = task // LY.ATT_BLK_TASKS
@@ -3953,7 +3953,7 @@ def build_qwen4_mono_kernel(key: MonoBuild):
                 NTASK = NT * LY.MERGE_TASKS
                 MG = G
                 nloop = (NTASK - bid + MG - 1) // MG
-                for it, _c in range(fx.Int32(0), nloop, 1, init=[fx.Int32(0)]):
+                for it, _c in range(fx.Int32(0), nloop, 1, init=[fx.Int32(0)]):  # ty: ignore[no-matching-overload]
                     it = fx.Int32(it)
                     task = bid + it * MG
                     t = task // LY.MERGE_TASKS

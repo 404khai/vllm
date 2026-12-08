@@ -555,6 +555,9 @@ class SimpleMockViTModel(torch.nn.Module, SupportsEncoderCudaGraph):
     ) -> str:
         return "image"
 
+    def get_max_frames_per_video(self) -> int:
+        return 1
+
     def get_encoder_cudagraph_budget_range(
         self,
         vllm_config,

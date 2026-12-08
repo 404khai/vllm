@@ -98,13 +98,14 @@ class FSWorkerFactory:
     ) -> FSOffloadingWorker:
         worker_cls = cls.get_worker_cls(extra_config)
         logger.info("Creating FS offloading worker: %s", worker_cls.__name__)
+        # Backend workers accept these kwargs; the FSOffloadingWorker base does not.
         return worker_cls(  # type: ignore[call-arg]
             file_mapper=file_mapper,
             blocks_per_file=blocks_per_file,
-            device=device,
-            kv_caches=kv_caches,
-            root_dir=root_dir,
-            extra_config=extra_config,
+            device=device,  # ty: ignore[unknown-argument]
+            kv_caches=kv_caches,  # ty: ignore[unknown-argument]
+            root_dir=root_dir,  # ty: ignore[unknown-argument]
+            extra_config=extra_config,  # ty: ignore[unknown-argument]
         )
 
 

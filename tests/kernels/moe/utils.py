@@ -306,7 +306,9 @@ def moe_quantize_weights_2d(
             # Stale reference: scaled_int8_quant no longer accepts
             # use_per_token_if_dynamic and returns (q, scale, azp).
             w, w_s = ops.scaled_int8_quant(  # type: ignore[call-arg, misc]
-                w, w_s, use_per_token_if_dynamic=per_token_quant
+                w,
+                w_s,
+                use_per_token_if_dynamic=per_token_quant,  # ty: ignore[unknown-argument]
             )
         elif is_fp8_dtype:
             w, w_s = ops.scaled_fp8_quant(
