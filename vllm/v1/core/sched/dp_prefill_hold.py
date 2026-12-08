@@ -617,7 +617,7 @@ class PrefillHold:
         then `waiting` and `async_kv_waiting` merged as `_next_waiting_queue`
         picks."""
         sched = self._scheduler
-        merged = heapq.merge(
+        merged = heapq.merge(  # ty: ignore[no-matching-overload]
             sched.waiting,
             sched.async_kv_waiting,
             key=None

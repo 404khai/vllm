@@ -241,7 +241,7 @@ def test_situ_quantize_matches_separate_quantization(fmt: str, tile: int, n: int
             25.0,
             (routed, num_routed, cta_expert),
             tile,
-            w_amax,
+            w_amax,  # ty: ignore[too-many-positional-arguments]
             w_denominator,
         )
 

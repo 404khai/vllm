@@ -1319,7 +1319,7 @@ class K2HorizonModel(nn.Module, EagleModelMixin):
                             )
 
                     param = params_dict[qk_name]
-                    weight_loader = getattr(
+                    weight_loader: Callable[..., None] = getattr(
                         param, "weight_loader", default_weight_loader
                     )
                     weight_loader(
@@ -1347,7 +1347,9 @@ class K2HorizonModel(nn.Module, EagleModelMixin):
                     continue
 
                 param = params_dict[name]
-                weight_loader = getattr(param, "weight_loader", default_weight_loader)
+                weight_loader: Callable[..., None] = getattr(
+                    param, "weight_loader", default_weight_loader
+                )
                 if weight_loader == default_weight_loader:
                     weight_loader(param, loaded_weight)
                 else:

@@ -553,13 +553,14 @@ def build_parallel_strategy_from_vllm_config(
 
     """
     pc = vllm_config.parallel_config
-    return ParallelStrategy(
-        vllm_world_size=pc.world_size,
-        vllm_worker_id=pc.rank,
+    # Targets LMCache's adapter API; the vendored fallback predates it.
+    return ParallelStrategy(  # ty: ignore[missing-argument]
+        vllm_world_size=pc.world_size,  # ty: ignore[unknown-argument]
+        vllm_worker_id=pc.rank,  # ty: ignore[unknown-argument]
         tp_size=pc.tensor_parallel_size,
         pp_size=pc.pipeline_parallel_size,
-        n_servers=n_servers,
-        dcp_size=getattr(pc, "decode_context_parallel_size", 1),
+        n_servers=n_servers,  # ty: ignore[unknown-argument]
+        dcp_size=getattr(pc, "decode_context_parallel_size", 1),  # ty: ignore[unknown-argument]
     )
 
 
@@ -827,15 +828,16 @@ class LMCacheMPConnectorUpstream(KVConnectorBase_V1, SupportsHMA):
             # Banner from the scheduler role only, so tensor-parallel
             # deployments print it once rather than once per worker.
             print_banner_once(sys.stderr)
-            self.scheduler_adapter = LMCacheMPSchedulerAdapter(
-                server_urls=server_urls,
+            # Targets LMCache's adapter API; the vendored fallback predates it.
+            self.scheduler_adapter = LMCacheMPSchedulerAdapter(  # ty: ignore[missing-argument]
+                server_urls=server_urls,  # ty: ignore[unknown-argument]
                 context=zmq_context,
                 model_name=cache_model_name,
                 vllm_block_size=scheduler_block_size,
                 parallel_strategy=parallel_strategy,
-                extra_config=vllm_config.kv_transfer_config.kv_connector_extra_config,
-                required_chunk_alignment=scheduler_block_size,
-                enable_kv_events=self._enable_kv_events,
+                extra_config=vllm_config.kv_transfer_config.kv_connector_extra_config,  # ty: ignore[unknown-argument]
+                required_chunk_alignment=scheduler_block_size,  # ty: ignore[unknown-argument]
+                enable_kv_events=self._enable_kv_events,  # ty: ignore[unknown-argument]
             )
             self.request_trackers: dict[str, LMCacheMPRequestTracker] = {}
             # Requests whose request_finished returned True, sent to the

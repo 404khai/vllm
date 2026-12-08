@@ -653,7 +653,7 @@ def check_supported(vllm_config: VllmConfig) -> None:
         )
 
 
-ALL_LAYER_TYPES = {
+ALL_LAYER_TYPES: dict[str, type[nn.Module]] = {
     "linear_attention": NemotronShortcutGDPLayer,
     "mlp": NemotronShortcutMLPLayer,
     "full_attention": NemotronShortcutAttentionLayer,

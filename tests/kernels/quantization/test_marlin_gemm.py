@@ -6,6 +6,7 @@ Run `pytest tests/kernels/quantization/test_marlin_gemm.py`.
 """
 
 import itertools
+from typing import Any
 
 import pytest
 import torch
@@ -70,7 +71,7 @@ MNK_FACTORS = [
 
 DTYPES = [torch.float16, torch.bfloat16]
 
-DENSE_MARLIN_QUANT_TEST_CONFIGS = [
+DENSE_MARLIN_QUANT_TEST_CONFIGS: list[dict[str, Any]] = [
     # AWQ-INT4
     {"b_type": scalar_types.uint4, "group_blocks": [-1, 2, 4, 8]},
     # GPTQ-INT4
@@ -252,7 +253,7 @@ def marlin_generate_valid_test_cases():
             [quant_test_config["b_type"]],
             quant_test_config.get("c_type", f16_types),
             quant_test_config["group_blocks"],
-        )  # type: ignore[call-overload]
+        )
 
         for sub_case in inner_combinations:
             args = sub_case + (size_m, size_n, size_k) + case[4:]

@@ -121,6 +121,7 @@ def test_mega_moe_matches_reference(grouped, tokens, ue8m0):
     if grouped:
         # In-kernel finalize: FP32 sum of the weighted routes, plus the shared
         # expert, rounded once.
+        assert isinstance(mega, GroupedExperts)
         final = mega(x, logits, bias, finalize=True)
         rows = out.float().view(tokens, TOP_K, HIDDEN) * weights[..., None]
         expected = rows.sum(1) + shared_out[0].float()

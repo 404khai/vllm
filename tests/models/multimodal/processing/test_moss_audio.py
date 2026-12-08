@@ -352,13 +352,13 @@ def test_moss_audio_validates_tp_config():
     vllm_config.model_config.hf_config.adapter_hidden_size = 7
 
     with pytest.raises(ValueError, match="adapter_hidden_size"):
-        MossAudioModel(vllm_config=vllm_config)
+        MossAudioModel(vllm_config=vllm_config)  # ty: ignore[abstract-class-instantiation]
 
     vllm_config = _vllm_config(tensor_parallel_size=2)
     vllm_config.model_config.hf_config.audio_config.d_model = 6
     vllm_config.model_config.hf_config.audio_config.encoder_attention_heads = 3
     with pytest.raises(ValueError, match="encoder_attention_heads"):
-        MossAudioModel(vllm_config=vllm_config)
+        MossAudioModel(vllm_config=vllm_config)  # ty: ignore[abstract-class-instantiation]
 
 
 def test_moss_audio_rejects_audio_data_list_seqlen_count_mismatch():

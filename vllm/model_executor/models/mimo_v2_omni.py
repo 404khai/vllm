@@ -1324,7 +1324,7 @@ class MiMoV2OmniForCausalLM(
         else:
             self.audio_encoder = None
         with self._mark_language_model(vllm_config):
-            self.language_model = MiMoV2FlashForCausalLM(
+            self.language_model = MiMoV2FlashForCausalLM(  # ty: ignore[abstract-class-instantiation]
                 vllm_config=vllm_config,
                 prefix=maybe_prefix(prefix, "language_model"),
             )

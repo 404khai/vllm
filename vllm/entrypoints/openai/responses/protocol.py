@@ -223,7 +223,9 @@ def _merge_additional_tools(tools: list[Any], added: list[Any]) -> list[Any]:
         return None
 
     # Namespaces get their own tools list, so updating one never mutates input.
-    merged = [{**t, "tools": list(t["tools"])} if is_namespace(t) else t for t in tools]
+    merged: list[Any] = [
+        {**t, "tools": list(t["tools"])} if is_namespace(t) else t for t in tools
+    ]
     namespaces: dict[str, int] = {}
     # Where each named tool lives: its index, or its namespace's index and its
     # index within that namespace.

@@ -1656,7 +1656,7 @@ def warmup_segmented_attention(
             _save(path, data)
             for shard in path.parent.glob(f"{path.name}.tp*.part"):
                 shard.unlink(missing_ok=True)
-            result = {
+            result: dict[str, Any] | None = {
                 "data": data,
                 "tuned": sum(len(item["records"]) for item in gathered),
                 "failed": sum(item["failed"] for item in gathered),

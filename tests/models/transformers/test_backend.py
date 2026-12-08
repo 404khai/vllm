@@ -843,7 +843,7 @@ def build_marked_model(
     )
     # Set after construction: building the config itself needs the tokenizer
     model_config.skip_tokenizer_init = skip_tokenizer_init
-    stub = MarkingStub()
+    stub = MarkingStub()  # ty: ignore[abstract-class-instantiation]
     stub.config = AutoConfig.from_pretrained(MULTIMODAL_MODEL)
     stub.model_config = model_config
 
@@ -881,7 +881,7 @@ def test_missing_encoders_are_skipped():
         def get_encoder(self, modality: str) -> nn.Module | None:
             return nn.Identity() if modality == "image" else None
 
-    assert MarkingStub()._find_encoder_classes(Model()) == {"image": nn.Identity}
+    assert MarkingStub()._find_encoder_classes(Model()) == {"image": nn.Identity}  # ty: ignore[abstract-class-instantiation]
 
 
 NUM_LAYERS = 4

@@ -1346,7 +1346,7 @@ def test_phi4siglip_encoder_cudagraph(dist_init, tmp_path):
             ),
         )
         with set_current_vllm_config(vllm_cfg), set_default_torch_dtype(dtype):
-            m = Phi4ForCausalLMV(vllm_config=vllm_cfg).to(device).eval()
+            m = Phi4ForCausalLMV(vllm_config=vllm_cfg).to(device).eval()  # ty: ignore[abstract-class-instantiation]
         torch.manual_seed(0)
         for name, param in m.named_parameters():
             if "norm" in name and param.ndim == 1:

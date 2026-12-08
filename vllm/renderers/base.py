@@ -920,7 +920,7 @@ class BaseRenderer(ABC, Generic[_T]):
             if token_ids is not None
             else None
         )
-        prompt = params.apply_post_tokenization(self.tokenizer, prompt)  # type: ignore[arg-type]
+        prompt = params.apply_post_tokenization(self.tokenizer, prompt)  # type: ignore[arg-type]  # ty: ignore[no-matching-overload]
 
         # Rebuild cached text only for truncation, not padding alone.
         if params.needs_detokenization and (
@@ -976,7 +976,7 @@ class BaseRenderer(ABC, Generic[_T]):
             if token_ids is not None
             else None
         )
-        prompt = params.apply_post_tokenization(self.tokenizer, prompt)  # type: ignore[arg-type]
+        prompt = params.apply_post_tokenization(self.tokenizer, prompt)  # type: ignore[arg-type]  # ty: ignore[no-matching-overload]
 
         # Rebuild cached text only for truncation, not padding alone.
         if params.needs_detokenization and (

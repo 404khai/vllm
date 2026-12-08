@@ -88,7 +88,7 @@ def _make_recording_nixl_mock() -> MagicMock:
 
 def test_data_transport_abc_cannot_be_instantiated():
     with pytest.raises(TypeError):
-        DataTransport()  # type: ignore[abstract]
+        DataTransport()  # type: ignore[abstract]  # ty: ignore[abstract-class-instantiation]
 
 
 # ── NixlDataTransport construction ───────────────────────────────────────────
